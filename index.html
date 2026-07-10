@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+    <head>
+        <link rel="stylesheet" href="index.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <main class="app">
+
+            <header>
+                <img src="assets/worldmap.png" alt="World Map" class="worldmap">
+
+                <img src="assets/parrot.png" alt="Parrot Logo" class="logo">
+
+                <div class="title">
+                    <h1>PollyGlot</h1>
+                    <p>Perfect Translation Every Time</p>
+                </div>
+            </header>
+
+            <section class="translator-card">
+
+                <h2>Text to translate 👇</h2>
+
+                <textarea
+                    id="text-input"
+                    placeholder="How are you?"
+                ></textarea>
+
+                <h2>Select language 👇</h2>
+
+                <div class="languages">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="language"
+                            value="French"
+                            checked
+                        >
+
+                        <span>French</span>
+
+                        <img
+                            src="assets/fr-flag.png"
+                            alt="French Flag"
+                        >
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="language"
+                            value="Spanish"
+                        >
+
+                        <span>Spanish</span>
+
+                        <img
+                            src="assets/sp-flag.png"
+                            alt="Spanish Flag"
+                        >
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="language"
+                            value="Japanese"
+                        >
+
+                        <span>Japanese</span>
+
+                        <img
+                            src="assets/jpn-flag.png"
+                            alt="Japanese Flag"
+                        >
+                    </label>
+
+                </div>
+
+                <button id="translate-btn">
+                    Translate
+                </button>
+
+            </section>
+
+        </main>
+
+        <script src="index.js" type="module"></script>
+
+    </body>
+</html>
