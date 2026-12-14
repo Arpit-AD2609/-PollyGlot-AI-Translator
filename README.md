@@ -42,6 +42,8 @@ PollyGlot-AI-Translator
 │
 ├── assets/
 │
+├── api/
+│   └── translate.js   (the translate route: a Vercel Function, also used by the local server)
 ├── server/
 │   ├── server.js
 │   ├── package.json
@@ -186,3 +188,29 @@ This project helped me gain hands-on experience with:
 **Arpit Devashetti**
 
 GitHub: https://github.com/Arpit-AD2609
+
+
+---
+
+## ☁️ Deployment (Vercel)
+
+The front end is a static Vite build. The `/api/translate` route is a Vercel Function
+(`api/translate.js`), so the API key never reaches the browser.
+
+Set these environment variables in the Vercel project settings:
+
+| Variable | Meaning |
+|---|---|
+| `AI_KEY` | API key of an OpenAI-compatible provider |
+| `AI_URL` | Base URL of the provider's API, e.g. `https://api.openai.com/v1` |
+| `AI_MODEL` | Model name to use |
+
+Until they are set, the page loads and the translator answers "not configured yet".
+
+### Safety limits
+
+- Text is limited to 500 characters and the language must be French, Spanish or Japanese.
+- Replies are capped at 400 tokens.
+- Each visitor can make about 10 translations a minute (best effort: per server instance).
+- Set a spending limit on the AI provider account: that is the hard cap on cost.
+- The result is shown with `textContent`, so neither the input nor the reply can inject HTML.

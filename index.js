@@ -13,6 +13,8 @@ translationBtn.addEventListener("click", async () => {
         return;
     }
 
+    translationBtn.disabled = true; // one request at a time
+    translationBtn.textContent = "Translating...";
     try {
         const response = await fetch("/api/translate", {
             method: "POST",
@@ -30,32 +32,33 @@ translationBtn.addEventListener("click", async () => {
         if (!response.ok) {
         throw new Error(data.error);
         }
-        const translation = data.translation;
         const translatorCard = document.querySelector(".translator-card");
-
-        translatorCard.innerHTML = `<h2>Original text 👇</h2>
-
-    <div class="output-box">
-        ${input}
-    </div>
-
-    <h2>Your translation 👇</h2>
-
-    <div class="output-box">
-        ${translation}
-    </div>
-
-    <button id="start-over-btn">
-        Start Over
-    </button>
-`;
-        const startOverBtn = document.getElementById("start-over-btn");
+        // Build the result with textContent, never innerHTML: the text and the AI's reply are
+        // shown as plain text, so neither can inject HTML into the page.
+        const section = (title, text) => {
+            const heading = document.createElement("h2");
+            heading.textContent = title;
+            const box = document.createElement("div");
+            box.className = "output-box";
+            box.textContent = text;
+            return [heading, box];
+        };
+        const startOverBtn = document.createElement("button");
+        startOverBtn.id = "start-over-btn";
+        startOverBtn.textContent = "Start Over";
         startOverBtn.addEventListener("click", () => {
             location.reload();
         });
-        console.log(data);
-
+        translatorCard.replaceChildren(
+            ...section("Original text 👇", input),
+            ...section("Your translation 👇", data.translation),
+            startOverBtn
+        );
     } catch (error) {
         console.error(error);
+        alert(error.message || "The translation failed. Please try again.");
+    } finally {
+        translationBtn.disabled = false;
+        translationBtn.textContent = "Translate";
     }
 });
